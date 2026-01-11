@@ -1,0 +1,20 @@
+@startuml sequence_create_repair
+actor User
+
+participant "JavaFX View" as View
+participant "RepairController" as Controller
+participant "RepairService" as Service
+participant "RepairOrderDAO" as DAO
+database "CSV / Database" as DB
+
+User -> View : Saisir données réparation
+View -> Controller : submitRepair(data)
+Controller -> Service : createRepair(data)
+Service -> Service : validateData()
+Service -> DAO : saveRepair(data)
+DAO -> DB : insert repair order
+DB --> DAO : OK
+DAO --> Service : RepairOrder
+Service --> Controller : success
+Controller --> View : afficher confirmation
+@enduml

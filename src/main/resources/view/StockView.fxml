@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.carservicehub.controller.StockController"
+      spacing="20" styleClass="content-area">
+
+    <Label text="Gestion du Stock et Fournisseurs" styleClass="header-label"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+            <!-- Onglet Stock des Pièces -->
+            <Tab text="Inventaire des Pièces">
+                <VBox spacing="15">
+                     <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                     
+                     <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtPartNom" promptText="Nom de la pièce"/>
+                        <TextField fx:id="txtPartPrix" promptText="Prix unitaire" prefWidth="100"/>
+                        <TextField fx:id="txtPartQt" promptText="Quantité" prefWidth="80"/>
+                        <Button text="Ajouter Pièce" onAction="#handleAddPart" style="-fx-base: #2ecc71; -fx-text-fill: white;"/>
+                     </HBox>
+
+                     <TableView fx:id="tableParts" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colPartNom" text="Nom" prefWidth="200"/>
+                            <TableColumn fx:id="colPartPrix" text="Prix Unitaire" prefWidth="120"/>
+                            <TableColumn fx:id="colPartQt" text="Quantité en Stock" prefWidth="120"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                     </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Onglet Fournisseurs -->
+            <Tab text="Fournisseurs">
+                <VBox spacing="15">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtSupNom" promptText="Nom Fournisseur"/>
+                        <TextField fx:id="txtSupContact" promptText="Contact (Tél/Email)"/>
+                        <TextField fx:id="txtSupRef" promptText="Référence"/>
+                        <Button text="Ajouter Fournisseur" onAction="#handleAddSupplier" style="-fx-base: #3498db; -fx-text-fill: white;"/>
+                    </HBox>
+
+                    <TableView fx:id="tableSuppliers" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colSupNom" text="Nom" prefWidth="150"/>
+                            <TableColumn fx:id="colSupContact" text="Contact" prefWidth="200"/>
+                            <TableColumn fx:id="colSupRef" text="Référence" prefWidth="150"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </tabs>
+    </TabPane>
+
+</VBox>

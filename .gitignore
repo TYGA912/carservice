@@ -1,0 +1,18 @@
+# Build artifacts
+target/
+*.class
+
+# IDE Settings
+.idea/
+.vscode/
+*.iml
+.project
+.settings/
+.classpath
+
+# OS specific files
+Thumbs.db
+.DS_Store
+
+# Data (Optionnel : si vous voulez garder les fichiers CSV vides sur GitHub, commentez cette ligne)
+# src/main/resources/data/*.csv

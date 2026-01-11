@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.carservicehub.controller.FactureController"
+      spacing="20" styleClass="content-area">
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Factures et Revenus" styleClass="header-label"/>
+        <Region HBox.hgrow="ALWAYS" />
+        <VBox alignment="CENTER_RIGHT" styleClass="card" spacing="5">
+            <Label text="Chiffre d'Affaire Total" style="-fx-font-size: 0.9em; -fx-text-fill: #95a5a6;"/>
+            <Label fx:id="lblTotalRevenue" text="0.00 €" style="-fx-font-size: 1.5em; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+        </VBox>
+    </HBox>
+
+    <TableView fx:id="tableInvoices" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="N°" prefWidth="60"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+            <TableColumn fx:id="colVehicule" text="Véhicule" prefWidth="150"/>
+            <TableColumn fx:id="colMontant" text="Montant (€)" prefWidth="120"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="120"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Marquer comme Payée" onAction="#handleMarquerPayee" 
+                style="-fx-base: #2ecc71; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,24 @@
+@startuml use_case_carservice_v2
+left to right direction
+
+actor "Responsable du garage" as Manager
+actor "Mécanicien" as Mechanic
+
+rectangle "CarService Hub" {
+
+  Manager -- (Gérer les clients)
+  Manager -- (Gérer les véhicules)
+  Manager -- (Consulter les réparations)
+  Manager -- (Générer et consulter les factures)
+  Manager -- (Consulter les statistiques)
+  Manager -- (Gérer le stock de pièces)
+  Manager -- (Commander les pièces manquantes)
+
+  Mechanic -- (Consulter les réparations assignées)
+  Mechanic -- (Mettre à jour l’état d’une réparation)
+  Mechanic -- (Ajouter les pièces utilisées)
+  Mechanic -- (Décrire la solution appliquée)
+  Mechanic -- (Consulter les rendez-vous)
+
+}
+@enduml

@@ -1,0 +1,83 @@
+@startuml class_diagram_carservice
+
+abstract class Vehicle {
+  id : int
+  licensePlate : String
+  brand : String
+  model : String
+  year : int
+  mileage : int
+  status : String
+}
+
+class Car
+class Truck
+class Motorcycle
+
+Vehicle <|-- Car
+Vehicle <|-- Truck
+Vehicle <|-- Motorcycle
+
+class Customer {
+  id : int
+  firstName : String
+  lastName : String
+  phone : String
+  email : String
+}
+
+class Mechanic {
+  id : int
+  firstName : String
+  lastName : String
+  specialty : String
+  hourlyRate : double
+}
+
+class RepairOrder {
+  id : int
+  description : String
+  status : String
+  partsCost : double
+  laborHours : double
+  totalCost : double
+}
+
+class Appointment {
+  id : int
+  dateTime : LocalDateTime
+  duration : int
+  status : String
+}
+
+class Invoice {
+  id : int
+  date : LocalDate
+  amount : double
+  paid : boolean
+}
+
+class Part {
+  id : int
+  name : String
+  unitPrice : double
+  stockQuantity : int
+}
+
+class Supplier {
+  id : int
+  name : String
+  phone : String
+  referenceNumber : String
+}
+
+Customer "1" -- "0..*" Vehicle
+Vehicle "1" -- "0..*" RepairOrder
+Mechanic "1" -- "0..*" RepairOrder
+RepairOrder "1" -- "1" Invoice
+Vehicle "1" -- "0..*" Appointment
+Supplier "1" -- "0..*" Part : fournit
+RepairOrder "1" -- "0..*" Part : utilise
+
+
+@enduml

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.carservicehub.controller.VehicleController"
+      spacing="20" styleClass="content-area">
+
+    <Label text="Gestion des Véhicules" styleClass="header-label"/>
+
+    <!-- Formulaire Ajout -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="txtImmat" promptText="Immatriculation (AA-123-BB)"/>
+        <TextField fx:id="txtMarque" promptText="Marque"/>
+        <TextField fx:id="txtModele" promptText="Modèle"/>
+        <TextField fx:id="txtAnnee" promptText="Année" prefWidth="80"/>
+        <TextField fx:id="txtKm" promptText="Km" prefWidth="100"/>
+        
+        <Button text="Ajouter" onAction="#handleAjouter" style="-fx-base: #2ecc71; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Tableau -->
+    <TableView fx:id="tableVehicles" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colImmat" text="Immatriculation" prefWidth="120"/>
+            <TableColumn fx:id="colMarque" text="Marque" prefWidth="120"/>
+            <TableColumn fx:id="colModele" text="Modèle" prefWidth="120"/>
+            <TableColumn fx:id="colAnnee" text="Année" prefWidth="80"/>
+            <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+</VBox>

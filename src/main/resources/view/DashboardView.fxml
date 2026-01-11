@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.carservicehub.controller.DashboardController"
+      spacing="30" styleClass="content-area">
+
+    <Label text="Tableau de bord" styleClass="header-label"/>
+
+    <FlowPane hgap="25" vgap="25" prefWrapLength="800">
+        
+        <!-- Carte Clients -->
+        <VBox styleClass="card" prefWidth="180" spacing="10" alignment="CENTER">
+            <Label text="Clients" style="-fx-font-size: 1.1em; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalClients" text="0" style="-fx-font-size: 2.5em; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+
+        <!-- Carte Véhicules -->
+        <VBox styleClass="card" prefWidth="180" spacing="10" alignment="CENTER">
+            <Label text="Véhicules" style="-fx-font-size: 1.1em; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalVehicules" text="0" style="-fx-font-size: 2.5em; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+
+        <!-- Carte Réparations -->
+        <VBox styleClass="card" prefWidth="180" spacing="10" alignment="CENTER">
+            <Label text="Suivis Actifs" style="-fx-font-size: 1.1em; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblActiveRepairs" text="0" style="-fx-font-size: 2.5em; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+        </VBox>
+
+        <!-- Carte Revenu -->
+        <VBox styleClass="card" prefWidth="180" spacing="10" alignment="CENTER">
+            <Label text="Revenu Total" style="-fx-font-size: 1.1em; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblTotalRevenue" text="0.00 €" style="-fx-font-size: 1.8em; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+        </VBox>
+
+        <!-- Carte Stock -->
+        <VBox styleClass="card" prefWidth="180" spacing="10" alignment="CENTER">
+            <Label text="Alertes Stock" style="-fx-font-size: 1.1em; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="lblLowStockAlert" text="0" style="-fx-font-size: 2.5em; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+        </VBox>
+
+    </FlowPane>
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Activités récentes" style="-fx-font-size: 1.2em; -fx-font-weight: bold;"/>
+        <Label text="Bienvenue dans votre gestionnaire CarService Hub ! Utilisez le menu latéral pour naviguer entre les modules." 
+               style="-fx-text-fill: #95a5a6;" wrapText="true"/>
+    </VBox>
+
+</VBox>
