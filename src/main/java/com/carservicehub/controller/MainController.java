@@ -27,8 +27,7 @@ public class MainController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Initial load
-        handleShowDashboard();
+        // Initial load is now handled by initSession
     }
 
     @FXML
@@ -93,6 +92,34 @@ public class MainController implements Initializable {
         }
     }
 
+    /**
+     * Configure l'interface selon le rôle de l'utilisateur connecté.
+     * 
+     * @param role "ADMIN" ou "MECA"
+     */
+    public void initSession(String role) {
+        if ("MECA".equals(role)) {
+            // Le mécancien ne voit que ses tâches et le stock
+            btnDashboard.setDisable(true); // Ou caché
+            btnDashboard.setVisible(false);
+
+            btnClients.setDisable(true);
+            btnClients.setVisible(false);
+
+            btnVehicles.setDisable(true);
+            btnVehicles.setVisible(false);
+
+            btnInvoices.setDisable(true);
+            btnInvoices.setVisible(false);
+
+            // On affiche directement les réparations car le dashboard est masqué
+            handleShowRepairs();
+        } else {
+            // ADMIN : Tout est visible
+            handleShowDashboard();
+        }
+    }
+
     @FXML
     private void handleShowInvoices() {
         try {
@@ -101,6 +128,26 @@ public class MainController implements Initializable {
             javafx.scene.Parent view = loader.load();
             contentArea.getChildren().clear();
             contentArea.getChildren().add(view);
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleLogout() {
+        try {
+            // Get current stage
+            javafx.stage.Stage stage = (javafx.stage.Stage) contentArea.getScene().getWindow();
+
+            // Load Login View
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("/view/LoginView.fxml"));
+            javafx.scene.Scene scene = new javafx.scene.Scene(loader.load(), 400, 500);
+
+            stage.setTitle("CarService Hub - Connexion");
+            stage.setScene(scene);
+            stage.centerOnScreen();
+
         } catch (java.io.IOException e) {
             e.printStackTrace();
         }

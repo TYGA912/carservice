@@ -17,7 +17,7 @@ public class VehiculeService {
         return vehiculeDAO.lireTous();
     }
 
-    public void addVoiture(String immat, String marque, String modele, int annee, int km) {
+    public void addVoiture(String immat, String marque, String modele, int annee, int km, int clientId) {
         Voiture v = new Voiture();
         v.setId(vehiculeDAO.genererNouvelId());
         v.setImmatriculation(immat);
@@ -26,6 +26,7 @@ public class VehiculeService {
         v.setAnnee(annee);
         v.setKilometrage(km);
         v.setStatut("En attente");
+        v.setClientId(clientId);
 
         vehiculeDAO.sauvegarder(v);
     }

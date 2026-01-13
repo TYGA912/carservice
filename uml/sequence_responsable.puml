@@ -1,0 +1,50 @@
+@startuml
+actor "Responsable" as User
+participant "LoginView" as LoginView
+participant "LoginController" as LoginCtrl
+participant "MainController" as MainCtrl
+participant "RepairView" as View
+participant "RepairController" as Ctrl
+participant "ServiceReparation" as Service
+participant "ReparationDAO" as DAO
+database "Fichiers CSV" as DB
+
+User -> LoginView : Saisit User/Pass
+User -> LoginView : Clique "Se connecter"
+LoginView -> LoginCtrl : handleLogin()
+activate LoginCtrl
+LoginCtrl -> LoginCtrl : Vérifie (admin/admin)
+LoginCtrl -> MainCtrl : initSession("ADMIN")
+activate MainCtrl
+MainCtrl -> View : Affiche Dashboard/Menu
+deactivate MainCtrl
+LoginCtrl --> LoginView : Succès
+deactivate LoginCtrl
+
+User -> View : Navigue vers "Réparations"
+User -> View : Remplit formulaire (Véhicule, Description)
+User -> View : Clique "Sauvegarder"
+View -> Ctrl : handleCreer()
+activate Ctrl
+
+Ctrl -> Service : ajouterReparation(reparation)
+activate Service
+
+Service -> DAO : sauvegarder(reparation)
+activate DAO
+
+DAO -> DB : write("reparations.csv")
+activate DB
+DB --> DAO : success
+deactivate DB
+
+DAO --> Service : confirmation
+deactivate DAO
+
+Service --> Ctrl : succès
+deactivate Service
+
+Ctrl -> View : Affiche "Réparation créée"
+deactivate Ctrl
+
+@enduml

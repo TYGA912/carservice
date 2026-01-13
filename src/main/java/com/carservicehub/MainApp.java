@@ -18,10 +18,10 @@ public class MainApp extends Application {
          * donc charge l’interface
          */
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/MainView.fxml"));
+                getClass().getResource("/view/LoginView.fxml"));
 
-        Scene scene = new Scene(loader.load(), 1000, 600); // Set default size
-        stage.setTitle("CarService Hub");
+        Scene scene = new Scene(loader.load(), 400, 500); // Login window size
+        stage.setTitle("CarService Hub - Connexion");
         stage.setScene(scene);
         stage.show();
     }

@@ -4,6 +4,7 @@ import com.carservicehub.service.ServiceReparation;
 import com.carservicehub.service.VehiculeService;
 import com.carservicehub.model.Reparation;
 import com.carservicehub.model.Vehicule;
+import com.carservicehub.model.Part;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
@@ -11,6 +12,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.util.StringConverter;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -38,8 +40,14 @@ public class RepairController implements Initializable {
     private javafx.scene.layout.HBox paneUpdate;
     @FXML
     private ComboBox<String> comboStatut;
+
     @FXML
-    private TextField txtPieces;
+    private ComboBox<Part> comboPieces;
+    @FXML
+    private TextField txtQtePart;
+    @FXML
+    private Label lblCoutTotal;
+
     @FXML
     private TextField txtHeures;
     @FXML
@@ -47,6 +55,7 @@ public class RepairController implements Initializable {
 
     private ServiceReparation serviceReparation;
     private VehiculeService vehiculeService;
+    private com.carservicehub.service.StockService stockService;
     private com.carservicehub.service.ServiceFacture serviceFacture;
 
     private ObservableList<Reparation> reparationList;
@@ -57,6 +66,7 @@ public class RepairController implements Initializable {
         serviceReparation = new ServiceReparation();
         vehiculeService = new VehiculeService();
         serviceFacture = new com.carservicehub.service.ServiceFacture();
+        stockService = new com.carservicehub.service.StockService();
 
         reparationList = FXCollections.observableArrayList();
         vehiculeList = FXCollections.observableArrayList();
@@ -98,6 +108,25 @@ public class RepairController implements Initializable {
         chargerDonnees();
         comboVehicule.setItems(vehiculeList);
         tableReparations.setItems(reparationList);
+
+        // Setup Combo Parts
+        comboPieces.setConverter(new StringConverter<Part>() {
+            @Override
+            public String toString(Part p) {
+                return (p == null) ? null
+                        : p.getNom() + " (Stock: " + p.getQuantiteStock() + ") - " + p.getPrixUnitaire() + "€";
+            }
+
+            @Override
+            public Part fromString(String string) {
+                return null;
+            }
+        });
+        refreshParts();
+    }
+
+    private void refreshParts() {
+        comboPieces.setItems(FXCollections.observableArrayList(stockService.getAllParts()));
     }
 
     private void chargerDonnees() {
@@ -108,13 +137,13 @@ public class RepairController implements Initializable {
     }
 
     @FXML
-    private void handleTableClick() {
+    public void handleTableClick() {
         Reparation selected = tableReparations.getSelectionModel().getSelectedItem();
         if (selected != null) {
             paneUpdate.setDisable(false);
             comboStatut.setValue(selected.getStatut());
-            txtPieces.setText(String.valueOf(selected.getCoutPieces()));
             txtHeures.setText(String.valueOf(selected.getHeuresTravail()));
+            updateCoutLabel(selected);
             btnFacturer.setVisible("Terminé".equals(selected.getStatut()));
         } else {
             paneUpdate.setDisable(true);
@@ -122,25 +151,74 @@ public class RepairController implements Initializable {
         }
     }
 
+    private void updateCoutLabel(Reparation r) {
+        lblCoutTotal.setText("Coût Pièces: " + r.getCoutPieces() + " €");
+    }
+
     @FXML
-    private void handleUpdate() {
+    public void handleAjoutPiece() {
+        Reparation selected = tableReparations.getSelectionModel().getSelectedItem();
+        Part part = comboPieces.getValue();
+
+        if (selected == null || part == null)
+            return;
+
+        try {
+            int qte = Integer.parseInt(txtQtePart.getText());
+            if (qte <= 0)
+                throw new NumberFormatException();
+
+            boolean success = stockService.utiliserPiece(part, qte);
+            if (success) {
+                // Update Reparation Cost
+                double addedCost = part.getPrixUnitaire() * qte;
+                selected.setCoutPieces(selected.getCoutPieces() + addedCost);
+
+                // Track usage in description (Simulated log)
+                String newLog = "\n[Pièce] " + part.getNom() + " x" + qte;
+                selected.setDescription(selected.getDescription() + newLog);
+
+                serviceReparation.updateReparation(selected);
+
+                Alert info = new Alert(Alert.AlertType.INFORMATION);
+                info.setContentText("Pièce ajoutée et Stock décrémenté !");
+                info.show();
+
+                updateCoutLabel(selected);
+                refreshParts(); // Update stock display in combo
+                txtQtePart.clear();
+            } else {
+                showError("Stock Insuffisant", "Quantité disponible: " + part.getQuantiteStock());
+            }
+        } catch (NumberFormatException e) {
+            showError("Erreur Quantité", "Entrez un nombre entier valide.");
+        }
+    }
+
+    @FXML
+    public void handleUpdate() {
         Reparation selected = tableReparations.getSelectionModel().getSelectedItem();
         if (selected != null) {
             try {
                 selected.setStatut(comboStatut.getValue());
-                selected.setCoutPieces(Double.parseDouble(txtPieces.getText()));
+                // Costs are updated via 'Add Part', working hours here
                 selected.setHeuresTravail(Double.parseDouble(txtHeures.getText()));
+
                 serviceReparation.updateReparation(selected);
                 chargerDonnees();
                 handleTableClick();
+
+                Alert info = new Alert(Alert.AlertType.INFORMATION);
+                info.setContentText("Réparation mise à jour !");
+                info.show();
             } catch (NumberFormatException e) {
-                showError("Erreur format", "Veuillez entrer des nombres valides.");
+                showError("Erreur format", "Veuillez entrer des nombres valides pour les heures.");
             }
         }
     }
 
     @FXML
-    private void handleFacturer() {
+    public void handleFacturer() {
         Reparation selected = tableReparations.getSelectionModel().getSelectedItem();
         if (selected != null && "Terminé".equals(selected.getStatut())) {
             serviceFacture.creerFacture(selected);
@@ -154,7 +232,7 @@ public class RepairController implements Initializable {
     }
 
     @FXML
-    private void handleCreer() {
+    public void handleCreer() {
         Vehicule v = comboVehicule.getValue();
         String desc = txtDescription.getText();
         if (v == null || desc.isEmpty()) {

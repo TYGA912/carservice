@@ -42,14 +42,31 @@
             <!-- Volet de modification (Mécanicien) -->
             <HBox fx:id="paneUpdate" spacing="10" alignment="CENTER_LEFT" styleClass="card" disable="true">
                 <VBox spacing="5" HBox.hgrow="ALWAYS">
-                    <Label text="Modifier État / Coûts" style="-fx-font-weight: bold;"/>
-                    <HBox spacing="10">
-                        <ComboBox fx:id="comboStatut" promptText="Statut"/>
-                        <TextField fx:id="txtPieces" promptText="Coût Pièces (€)" prefWidth="100"/>
-                        <TextField fx:id="txtHeures" promptText="Heures Travail" prefWidth="100"/>
-                        <Button text="Mettre à jour" onAction="#handleUpdate" style="-fx-base: #3498db; -fx-text-fill: white;"/>
-                        <Button text="Générer Facture" fx:id="btnFacturer" onAction="#handleFacturer" style="-fx-base: #2ecc71; -fx-text-fill: white;" visible="false"/>
+                    <Label text="Modifier État / Stocks" style="-fx-font-weight: bold;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <VBox spacing="2">
+                            <Label text="Statut" style="-fx-font-size: 10px;"/>
+                            <ComboBox fx:id="comboStatut" promptText="Statut" prefWidth="120"/>
+                        </VBox>
+                        
+                        <VBox spacing="2">
+                             <Label text="Ajout Pièce" style="-fx-font-size: 10px;"/>
+                             <HBox spacing="5">
+                                 <ComboBox fx:id="comboPieces" promptText="Pièce" prefWidth="120"/>
+                                 <TextField fx:id="txtQtePart" promptText="Qte" prefWidth="40"/>
+                                 <Button text="+" onAction="#handleAjoutPiece" style="-fx-base: #e67e22; -fx-text-fill: white;"/>
+                             </HBox>
+                        </VBox>
+
+                        <VBox spacing="2">
+                            <Label text="Main d'œuvre (Heures)" style="-fx-font-size: 10px;"/>
+                            <TextField fx:id="txtHeures" promptText="H" prefWidth="50"/>
+                        </VBox>
+
+                        <Button text="Sauvegarder Tout" onAction="#handleUpdate" style="-fx-base: #3498db; -fx-text-fill: white;"/>
+                        <Button text="Facturer" fx:id="btnFacturer" onAction="#handleFacturer" style="-fx-base: #2ecc71; -fx-text-fill: white;" visible="false"/>
                     </HBox>
+                    <Label fx:id="lblCoutTotal" text="Coût Actuel: 0.0 €" style="-fx-font-style: italic;"/>
                 </VBox>
             </HBox>
         </VBox>

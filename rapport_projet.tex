@@ -1,0 +1,609 @@
+\documentclass[12pt, a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{float} % Ajout du paquet float pour le placement strict [H]
+
+% Forcer les titres en français
+\addto\captionsfrench{
+  \renewcommand{\contentsname}{Table des Matières}
+  \renewcommand{\listfigurename}{Liste des Figures}
+  \renewcommand{\listtablename}{Liste des Tableaux}
+}
+
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    % Logos
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushleft}
+            \includegraphics[width=4cm]{logo_emsi.png} % Assurez-vous d'uploader 'logo_emsi.png'
+            % \textbf{EMSI}
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushright}
+            % \includegraphics[width=4cm]{logo_entreprise.png} % Remplacez par le logo entreprise
+            \textbf{CarService Hub}
+        \end{flushright}
+    \end{minipage}
+
+    \vspace{2cm}
+
+    {\Large \textbf{RAPPORT DE PROJET DE FIN D'ANNÉE}}
+    
+    \vspace{0.5cm}
+    
+    {\large Spécialité : Ingénierie Informatique et Réseaux}
+
+    \vspace{2cm}
+
+    % Titre avec lignes horizontales
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\Huge \bfseries Conception et Implémentation d'une \\ Application de Gestion de Garage \\ "CarService Hub" \par}
+    \rule{\linewidth}{0.5mm} \\[1.5cm]
+
+    % Encadrants et Réalisateurs
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushleft} \large
+            \emph{Encadré par :}\\
+            M. [Nom de l'encadrant]
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.4\textwidth}
+        \begin{flushright} \large
+            \emph{Réalisé par :}\\
+            [Votre Nom]
+        \end{flushright}
+    \end{minipage}
+
+    \vfill
+
+    % Date
+    {\large Période : Janvier 2026}
+    
+    \vspace{1cm}
+    
+    {\large Année Universitaire : 2025-2026}
+
+\end{titlepage}
+
+% Remerciements
+\chapter*{Remerciements}
+Je tiens tout d'abord à remercier mon encadrant, \textbf{M. [Nom de l'encadrant]}, pour ses précieux conseils, sa disponibilité et son suivi rigoureux tout au long de ce projet.
+Je remercie également l'ensemble de l'équipe pédagogique de l'\textbf{EMSI} pour la qualité de l'enseignement dispensé, qui m'a permis d'acquérir les compétences techniques nécessaires à la réalisation de cette application.
+Enfin, une pensée particulière pour ma famille et mes amis pour leur soutien moral constant.
+
+% Résumé
+\chapter*{Résumé}
+Ce rapport présente la conception et le développement de l'application "CarService Hub", une solution de gestion destinée aux garages automobiles. Face aux limites de la gestion manuelle (erreurs de stock, perte de temps), ce projet propose une informatisation complète via une architecture \textbf{Java / JavaFX} respectant le modèle \textbf{MVC}.
+Le système permet de gérer efficacement les clients, les véhicules, les stocks et les réparations, tout en offrant un tableau de bord décisionnel. La persistance des données est assurée par un système de fichiers CSV, garantissant simplicité et portabilité.
+\textbf{Mots-clés :} Java, JavaFX, MVC, Gestion de Garage, CSV, Digitalisation.
+
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% Introduction Generale
+\chapter*{Introduction Générale}
+\addcontentsline{toc}{chapter}{Introduction Générale}
+
+De nos jours, l'informatique est devenue un outil incontournable dans la gestion des entreprises, quel que soit leur secteur d'activité. Le secteur automobile, et plus particulièrement les ateliers de réparation mécanique, ne fait pas exception à cette règle. La gestion manuelle ou semi-automatisée (cahiers, fichiers Excel dispersés) montre rapidement ses limites face à la croissance de l'activité et à l'exigence de rapidité et de précision.
+
+\section*{Contexte du Projet}
+Ce projet, intitulé "CarService Hub", s'inscrit dans le cadre de notre formation académique en Java Avancé. Il vise à concevoir et développer une application de bureau robuste pour répondre aux besoins de digitalisation d'un garage automobile moderne. L'objectif est de remplacer les processus traditionnels par une solution logicielle centralisée.
+
+\section*{Problématique}
+La gestion quotidienne d'un garage implique le traitement d'une grande quantité d'informations : coordonnées des clients, historiques des véhicules, suivi des pièces en stock, planification des réparations et facturation.
+Actuellement, l'absence d'un système d'information dédié entraîne plusieurs difficultés :
+\begin{itemize}
+    \item Perte de temps dans la recherche d'informations (historique des pannes, disponibilité des pièces).
+    \item Risque d'erreurs dans la facturation ou la gestion des stocks (ruptures non anticipées).
+    \item Manque de visibilité globale sur la performance de l'atelier (chiffre d'affaires, charge de travail).
+\end{itemize}
+Dès lors, la question centrale qui se pose est : \textbf{Comment concevoir une application Java modulaire et ergonomique permettant d'optimiser la gestion intégrale d'un atelier de mécanique tout en assurant la persistance et la cohérence des données ?}
+
+\section*{Objectifs et Solution Proposée}
+Pour répondre à cette problématique, nous proposons le développement de l'application "CarService Hub". Cette solution permettra :
+\begin{itemize}
+    \item Une gestion centralisée des clients et de leurs véhicules.
+    \item Un suivi rigoureux des réparations, de la prise en charge à la facturation.
+    \item Une gestion automatisée des stocks avec des mécanismes d'alerte.
+    \item L'établissement de tableaux de bord pour le pilotage de l'activité.
+\end{itemize}
+
+\section*{Structure du Rapport}
+Ce rapport détaille les étapes de réalisation de ce projet et s'articule autour de quatre chapitres principaux :
+\begin{enumerate}
+    \item Le \textbf{premier chapitre} présentera le contexte général, l'étude de l'existant et la spécification des besoins.
+    \item Le \textbf{deuxième chapitre} sera consacré à l'analyse et à la conception, détaillant l'architecture logicielle et les diagrammes UML.
+    \item Le \textbf{troisième chapitre} exposera les choix techniques, les outils utilisés et l'implémentation des fonctionnalités clés.
+    \item Enfin, le \textbf{quatrième chapitre} illustrera la réalisation finale à travers des scénarios de tests et des captures d'écran de l'application.
+\end{enumerate}
+
+% Chapitre 1
+\chapter{Contexte Général du Projet}
+
+\section{Présentation générale du projet}
+\subsection{Nom du projet}
+CarService Hub
+
+\subsection{Domaine}
+Gestion automobile / centre de maintenance automobile.
+
+\subsection{Contexte}
+Dans un centre automobile (garage), la gestion des véhicules, des clients, des rendez-vous et des réparations est souvent réalisée manuellement ou à l'aide de fichiers non structurés. Cela peut entraîner des erreurs, une perte de temps et une mauvaise organisation.
+
+\subsection{Objectif du projet}
+L'objectif de ce projet est de développer une application JavaFX de gestion permettant de centraliser et d'automatiser les principales opérations d'un centre automobile afin d'améliorer l'organisation, la productivité et le suivi des informations.
+
+\section{Utilisateurs de l'application}
+L'application est destinée aux deux profils d'utilisateurs suivants :
+\begin{itemize}
+    \item \textbf{Responsable (Admin) :} Possède un accès complet au système. Il gère les clients, les véhicules, les stocks, planifie les réparations, génère les factures et consulte le tableau de bord décisionnel.
+    \item \textbf{Mécanicien :} Possède un accès restreint. Il se connecte pour consulter la liste des réparations qui lui sont assignées (TODO-List), mettre à jour l'état d'avancement (Statut) et signaler les pièces consommées. Il n'a pas accès aux données sensibles (Clients, Facturation, Dashboard financier).
+\end{itemize}
+
+\section{Fonctionnalités principales}
+\subsection{Authentification et Sécurité}
+\begin{itemize}
+    \item Écran de connexion (Login) au démarrage.
+    \item Gestion de deux rôles distincts : \texttt{ADMIN} et \texttt{MECA}.
+    \item Redirection automatique vers la vue appropriée selon le rôle.
+    \item Déconnexion sécurisée.
+\end{itemize}
+
+\subsection{Gestion des véhicules et des Clients}
+\begin{itemize}
+    \item Gestion des Clients (CRUD).
+    \item Gestion des Véhicules (Voiture, Camion, Moto) avec association directe à un Propriétaire (Client).
+    \item Recherche et filtrage.
+\end{itemize}
+
+\subsection{Gestion des réparations (Cœur du métier)}
+\begin{itemize}
+    \item Création d'une fiche de réparation (Description, Assignation).
+    \item Suivi du cycle de vie : \textit{En Attente} $\rightarrow$ \textit{En Cours} $\rightarrow$ \textit{Terminé}.
+    \item Ajout de pièces détachées depuis le stock.
+\end{itemize}
+
+\subsection{Gestion du Stock}
+\begin{itemize}
+    \item Inventaire des pièces de rechange.
+    \item Décrémentation automatique lors de l'utilisation en réparation.
+    \item Alertes visuelles pour le stock critique.
+\end{itemize}
+
+\subsection{Facturation et Reporting}
+\begin{itemize}
+    \item Génération automatique de facture à partir d'une réparation terminée.
+    \item Tableau de bord avec indicateurs clés (CA, Top Clients, Alertes Stock).
+\end{itemize}
+
+\section{Contraintes techniques}
+Le projet respecte scrupuleusement les contraintes imposées :
+\begin{itemize}
+    \item \textbf{Langage :} Java (JDK 21).
+    \item \textbf{Interface :} JavaFX avec FXML et CSS.
+    \item \textbf{Architecture :} MVC (Modèle – Vue – Contrôleur) strict.
+    \item \textbf{Persistance :} Fichiers CSV uniquement (Aucune base SQL).
+    \item \textbf{Programmation :} Utilisation de l'Héritage (Vehicule -> Voiture/Moto/Camion), du Polymorphisme et des Collections.
+\end{itemize}
+
+\section{Périmètre du projet}
+\subsection{Fonctionnalités incluses}
+\begin{itemize}
+    \item Système complet de gestion de garage (Clients, Véhicules, Réparations, Stock, Factures).
+    \item Authentification avec rôles (Admin/Meca).
+    \item Lien fonctionnel entre Véhicules et Clients.
+    \item Persistance des données en CSV.
+\end{itemize}
+
+\subsection{Limites actuelles}
+\begin{itemize}
+    \item L'authentification utilise des identifiants prédéfinis (Hardcoded) pour la démonstration.
+    \item Pas de gestion multi-boutiques ou réseau.
+    \item Application monoposte (Desktop).
+\end{itemize}
+
+\section{Livrables attendus}
+\begin{itemize}
+    \item Cahier des charges.
+    \item Diagrammes UML.
+    \item Code source Java.
+    \item Interface JavaFX.
+    \item Rapport final du projet.
+\end{itemize}
+
+\section{Planning prévisionnel}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|l|c|}
+        \hline
+        \textbf{Étape} & \textbf{Description} & \textbf{Durée} \\
+        \hline
+        1 & Cahier des charges + UML & 3 jours \\
+        2 & Création des modèles (POJO) & 2 jours \\
+        3 & Vues JavaFX (FXML) & 5 jours \\
+        4 & Contrôleurs + navigation & 4 jours \\
+        5 & Services + Logique métier & 3 jours \\
+        6 & Implémentation Persistance (CSV) & 4 jours \\
+        7 & Tests unitaires + statistiques & 3 jours \\
+        8 & Recette finale et documentation & 2 jours \\
+        \hline
+    \end{tabular}
+    \caption{Planning Réel du Projet}
+\end{table}
+
+% Chapitre 2
+\chapter{Étude, Analyse et Conception}
+
+\section{Introduction}
+Ce chapitre détaille la phase d'analyse et de conception de l'application "CarService Hub". Nous y décrivons l'approche architecturale retenue, ainsi que les modèles statiques et dynamiques qui structurent notre solution.
+
+\section{Analyse Fonctionnelle}
+Le cahier des charges a permis d'identifier les acteurs principaux et les fonctionnalités essentielles :
+\begin{itemize}
+    \item \textbf{Responsable du garage :} Possède tous les droits (gestion clients, stocks, facturation, employés).
+    \item \textbf{Employé / Mécanicien :} Accède aux ordres de réparation et met à jour l'état des travaux.
+\end{itemize}
+
+Les fonctionnalités sont découpées en packages :
+\begin{enumerate}
+    \item \textbf{Package Client :} CRUD (Create, Read, Update, Delete) complet des clients.
+    \item \textbf{Package Véhicule :} Gestion des caractéristiques tehcniques (Marque, Modèle, Immatriculation).
+    \item \textbf{Package Stock :} Suivi des pièces (Référence, Prix, Quantité) et gestion des seuils d'alerte.
+    \item \textbf{Package Atelier :} Planification et suivi des interventions.
+\end{enumerate}
+
+\section{Analyse Architecturale (MVC)}
+Nous avons adopté le patron de conception \textbf{Modèle-Vue-Contrôleur (MVC)} pour garantir une séparation claire des responsabilités :
+
+\begin{itemize}
+    \item \textbf{Modèle (Model) :} Contient les classes métier (\texttt{Client}, \texttt{Voiture}, \texttt{Reparation}, \texttt{Part}) représentant les données pures.
+    \item \textbf{Vue (View) :} Constituée des fichiers \texttt{.fxml} qui définissent l'interface graphique (disposition des boutons, tableaux, formulaires).
+    \item \textbf{Contrôleur (Controller) :} Les classes Java (ex: \texttt{DashboardController}, \texttt{ClientController}) qui interceptent les actions de l'utilisateur, interrogent les services et mettent à jour la vue.
+\end{itemize}
+
+Cette architecture facilite la maintenance : modifier l'interface graphique n'impacte pas la logique métier.
+
+\section{Dictionnaire de Données}
+Avant d'établir le modèle de classe, nous avons recensé l'ensemble des données manipulées par le système.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Entité} & \textbf{Champ} & \textbf{Description} \\
+        \hline
+        Client & ID & Identifiant unique du client \\
+               & Nom & Nom de famille du client \\
+               & Prenom & Prénom du client \\
+               & Telephone & Numéro de contact Mobile \\
+               & Email & Adresse électronique de contact \\
+        \hline
+        Véhicule & ID & Identifiant unique du véhicule \\
+                 & Marque & Constructeur (ex: Toyota, Peugeot) \\
+                 & Modele & Modèle spécifique (ex: Yaris, 308) \\
+                 & Immatriculation & Plaque d'immatriculation (format AA-123-BB) \\
+        \hline
+        Pièce & Ref & Référence unique de la pièce \\
+              & Nom & Désignation commerciale \\
+              & PrixAchat & Prix fournisseur \\
+              & PrixVente & Prix facturé au client \\
+              & Quantite & Stock actuel disponible \\
+        \hline
+    \end{tabular}
+    \caption{Extrait du Dictionnaire de Données}
+\end{table}
+
+\section{Scénarios détaillés des Cas d'Utilisation}
+Nous détaillons ici les scénarios nominaux correspondant aux diagrammes UML.
+
+\subsection{CU01 : Authentification (Commun)}
+\textbf{Acteur :} Responsable ou Mécanicien \\
+\textbf{Précondition :} L'application est lancée. \\
+\textbf{Scénario :}
+\begin{enumerate}
+    \item L'utilisateur saisit son identifiant et son mot de passe.
+    \item Le système vérifie les informations.
+    \item Si le rôle est \texttt{ADMIN}, le Tableau de Bord complet s'affiche.
+    \item Si le rôle est \texttt{MECA}, l'application redirige directement vers la liste des réparations, masquant les menus administratifs.
+\end{enumerate}
+
+\subsection{CU02 : Création d'une Réparation (Responsable)}
+\textbf{Acteur :} Responsable \\
+\textbf{Précondition :} Authentifié en tant qu'Admin. \\
+\textbf{Scénario :}
+\begin{enumerate}
+    \item Le responsable accède au module Atelier.
+    \item Il sélectionne le véhicule concerné (lien Client-Véhicule pré-établi).
+    \item Il décrit le problème et assigne la réparation.
+    \item Le système crée l'entrée avec le statut \texttt{EN\_ATTENTE} et la sauvegarde dans \texttt{reparations.csv}.
+\end{enumerate}
+
+\section{Conception Détaillée (UML)}
+La modélisation UML a été mise à jour pour refléter l'architecture finale.
+
+\subsection{Diagrammes de Cas d'Utilisation}
+Deux diagrammes distincts ont été élaborés pour clarifier les responsabilités :
+\begin{itemize}
+\subsubsection{Diagramme du Responsable}
+Ce diagramme illustre les fonctionnalités de gestion (Back-office) accessibles au responsable.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{use_case_responsable.jpeg}
+    \caption{Cas d'Utilisation : Responsable du Garage}
+\end{figure}
+
+\subsubsection{Diagramme du Mécanicien}
+Ce diagramme se concentre sur les tâches opérationnelles de l'atelier.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{use_case_mecanicien.jpeg}
+    \caption{Cas d'Utilisation : Mécanicien}
+\end{figure}
+
+\subsection{Diagramme de Classes}
+Le diagramme de classes représente la structure statique du système, incluant les contrôleurs et les services.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{class2.jpeg}
+    \caption{Diagramme de Classes Global}
+\end{figure}
+
+\subsection{Diagrammes de Séquence}
+Nous avons produit deux diagrammes de séquence pour illustrer les flux dynamiques :
+
+\subsubsection{Flux Responsable : Création de Réparation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{sequence_responsable.jpeg}
+    \caption{Séquence : Création Réparation (Admin)}
+\end{figure}
+
+\subsubsection{Flux Mécanicien : Mise à jour de Réparation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{sequence_mecanicien.jpeg}
+    \caption{Séquence : Mise à jour Réparation (Meca)}
+\end{figure}
+\end{itemize}
+
+\section{Conclusion}
+La conception MVC et l'utilisation de l'UML nous ont permis de structurer notre développement de manière modulaire, facilitant ainsi la répartition des tâches et l'évolution future de l'application.
+
+% Chapitre 3
+\chapter{Étude Technique}
+
+\section{Introduction}
+Ce chapitre présente l'environnement de développement et de déploiement, ainsi que les choix technologiques qui ont permis la réalisation de "CarService Hub".
+
+\section{Environnement de Travail}
+\subsection{Environnement Matériel}
+Le développement a été réalisé sur une machine dotée des caractéristiques suivantes (Configuration type) :
+\begin{itemize}
+    \item Processeur : Intel Core i5/i7 ou équivalent.
+    \item Mémoire RAM : 8 Go minimum.
+    \item Système d'exploitation : Windows 10/11.
+\end{itemize}
+
+\subsection{Environnement Logiciel}
+Nous avons sélectionné des outils robustes et standards dans l'industrie :
+\begin{itemize}
+    \item \textbf{Langage :} Java 17 (LTS), choisi pour ses performances et ses fonctionnalités modernes (Records, Streams).
+    \item \textbf{Framework UI :} JavaFX 17 pour la création d'interfaces riches et réactives.
+    \item \textbf{IDE :} IntelliJ IDEA (ou Eclipse), offrant un excellent support pour Maven et le débogage.
+    \item \textbf{Gestion de Projet :} Maven, pour l'automatisation de la compilation et la gestion des dépendances (définies dans le \texttt{pom.xml}).
+    \item \textbf{Conception UI :} SceneBuilder, pour le design graphique des fichiers FXML par "Drag \& Drop".
+    \item \textbf{Versionning :} Git, pour le suivi des modifications du code source.
+\end{itemize}
+
+\section{Architecture Logicielle}
+L'application est structurée en plusieurs paquets (packages) respectant le principe de séparation des responsabilités :
+
+\begin{itemize}
+    \item \texttt{com.carservicehub.model} : Définit les objets métier (POJOs).
+    \item \texttt{com.carservicehub.view} : Contient les ressources graphiques (Fichiers FXML, CSS, Images).
+    \item \texttt{com.carservicehub.controller} : Orchestre la logique de présentation.
+    \item \texttt{com.carservicehub.service} : Implémente les règles métier (calculs, validation).
+    \item \texttt{com.carservicehub.dao} : Gère l'accès aux données.
+\end{itemize}
+
+\section{Structure du Projet}
+L'arborescence du projet Maven se présente comme suit :
+
+\begin{verbatim}
+CarServiceHub/
+├── pom.xml                     (Configuration Maven)
+├── src/
+│   ├── main/
+│   │   ├── java/com/carservicehub/
+│   │   │   ├── controller/     (DashboardController, RendezVousController)
+│   │   │   ├── dao/            (ClientDAO, PartDAO, RendezVousDAO)
+│   │   │   ├── model/          (Client, Part, Reparation, RendezVous)
+│   │   │   ├── service/        (ClientService, ServiceRendezVous)
+│   │   │   └── Launcher.java   (Point d'entrée)
+│   │   └── resources/
+│   │       ├── css/            (Styles CSS)
+│   │       ├── data/           (Fichiers CSV : clients.csv, vehicles.csv...)
+│   │       └── view/           (Fichiers FXML)
+\end{verbatim}
+
+\section{Implémentation Technique}
+Nous présentons ici quelques extraits de code significatifs illustrant les concepts clés utilisés.
+
+\subsection{Modèle de Données (POJO)}
+La classe \texttt{RendezVous} illustre la gestion des objets métier.
+\begin{verbatim}
+public class RendezVous {
+    private int id;
+    private LocalDate date;
+    private String description;
+    private int vehiculeId;
+    
+    // Constructeurs, Getters et Setters...
+}
+\end{verbatim}
+
+\subsection{DAO et Persistance (Fichiers)}
+La classe \texttt{RendezVousDAO} gère la lecture/écriture dans le fichier \texttt{rendezvous.csv}, assurant une persistance légère et efficace sans base de données externe.
+\begin{verbatim}
+public class RendezVousDAO {
+    private static final String FILE_PATH = "src/main/resources/data/rendezvous.csv";
+
+    public void save(RendezVous rdv) {
+        try (FileWriter writer = new FileWriter(FILE_PATH, true)) {
+            writer.write(rdv.toCSV() + "\n");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+\end{verbatim}
+
+\section{Implémentation de la Persistance}
+Conformément aux contraintes du projet, nous avons opté pour une approche de persistance basée sur des \textbf{fichiers CSV (Comma-Separated Values)}.
+Chaque entité dispose de son propre fichier de stockage dans le répertoire \texttt{src/main/resources/data} :
+\begin{itemize}
+    \item \texttt{clients.csv} : Stocke les informations clients.
+    \item \texttt{parts.csv} : Contient l'inventaire du stock.
+    \item \texttt{reparations.csv} : Historique des interventions.
+    \item \texttt{rendezvous.csv} : Planning des rendez-vous.
+\end{itemize}
+
+Ce choix technique garantit une portabilité totale de l'application (pas de serveur SQL à installer) et facilite les sauvegardes manuelles par simple copie de fichiers.
+
+\section{Conclusion}
+Les choix techniques effectués (Java 17, JavaFX, CSV) permettent de délivrer une application performante, facile à installer et à maintenir, répondant parfaitement aux contraintes d'un petit atelier de réparation.
+
+% Chapitre 4
+\chapter{Réalisation et Tests}
+
+\section{Introduction}
+Une fois le développement terminé, une phase de validation est nécessaire pour s'assurer que l'application répond aux exigences initiales. Ce chapitre décrit les principaux scénarios de tests effectués et présente le guide utilisateur structuré par espace de travail.
+
+\section{Présentation des Interfaces}
+L'application est divisée en deux espaces distincts selon le rôle de l'utilisateur connecté.
+
+\subsection{Espace Commun : Authentification}
+L'accès à l'application est sécurisé par un écran de connexion, point d'entrée unique pour tous les utilisateurs.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Capture d'écran 2026-01-13 015027}
+    \caption{Écran d'Authentification Sécurisé}
+\end{figure}
+
+\subsection{Espace Administrateur (Responsable)}
+Le responsable a accès à l'ensemble des modules de gestion via un menu latéral complet.
+
+\subsubsection{1. Tableau de Bord (Dashboard)}
+L'écran d'accueil offre une vue synthétique de l'activité du garage.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 015316}
+    \caption{Interface du Tableau de Bord}
+\end{figure}
+\textbf{Indicateurs clés :}
+\begin{itemize}
+    \item Chiffre d'Affaires total en temps réel.
+    \item Alertes de stock critique (affichées en rouge).
+    \item Statistiques sur le nombre de clients et véhicules.
+\end{itemize}
+
+\subsubsection{2. Gestion Clients et Véhicules}
+Ce module permet la création et la modification des fiches clients ainsi que l'ajout de véhicules à leur dossier.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 015418}
+    \caption{Module Gestion des Clients}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 020612}
+    \caption{Gestion du Parc Automobile}
+\end{figure}
+
+\subsubsection{3. Gestion de l'Atelier (Rendez-vous et Réparations)}
+L'administrateur planifie les rendez-vous et crée les ordres de réparation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 015544}
+    \caption{Création d'une Fiche de Réparation}
+\end{figure}
+
+\subsubsection{4. Gestion du Stock}
+L'inventaire permet de suivre les quantités de pièces et de réapprovisionner le magasin.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 015644}
+    \caption{Inventaire et Gestion du Stock}
+\end{figure}
+
+\subsubsection{5. Facturation}
+À la clôture d'une réparation, une facture détaillée est générée.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 084933.png}
+    \caption{Aperçu d'une Facture}
+\end{figure}
+
+\subsection{Espace Mécanicien et Employé}
+Le mécanicien dispose d'une interface épurée, centrée sur ses tâches quotidiennes ("Ma liste de tâches").
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Capture d'écran 2026-01-13 102539.png}
+    \caption{Espace Mécanicien : Liste des tâches}
+\end{figure}
+\textbf{Fonctionnalités spécifiques :}
+\begin{itemize}
+    \item Consultation des réparations assignées.
+    \item Mise à jour de l'état (En cours --> Terminé).
+    \item Ajout de pièces consommées (décrémentation automatique du stock).
+\end{itemize}
+
+\section{Plan de Test et Validation}
+Nous avons validé le bon fonctionnement de l'application à travers une série de tests fonctionnels.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|p{4cm}|p{5cm}|p{4cm}|}
+        \hline
+        \textbf{ID} & \textbf{Fonctionnalité} & \textbf{Étapes du Test} & \textbf{Résultat Attendu} \\
+        \hline
+        T01 & \textbf{Création Client} & 1. Ouvrir l'onglet Clients \newline 2. Saisir "Dupont", "Jean" \newline 3. Valider & Le client est sauvegardé dans \texttt{clients.csv}. \\
+        \hline
+        T02 & \textbf{Alerte Stock} & 1. Ajouter une pièce "Huile" \newline 2. Mettre quantité = 3 \newline 3. Consulter le Dashboard & L'indicateur "Stock Bas" s'incrémente. \\
+        \hline
+        T03 & \textbf{Facturation} & 1. Sélectionner une réparation terminée \newline 2. Cliquer sur "Facturer" & Génération de la facture PDF/Vue. \\
+        \hline
+        T04 & \textbf{Restriction Meca} & 1. Se connecter en tant que Mécanicien \newline 2. Tenter d'accéder au Dashboard & Accès refusé ou menu masqué. \\
+        \hline
+    \end{tabular}
+    \caption{Tableau de Validation des Tests}
+    \label{tab:tests}
+\end{table}
+
+\section{Conclusion Générale et Perspectives}
+Ce projet "CarService Hub" a permis de concrétiser les acquis de notre formation en développant une solution logicielle complète, de la conception (UML) à l'implémentation (JavaFX). L'architecture MVC et la gestion par fichiers CSV répondent aux contraintes de légèreté et de portabilité imposées.
+
+Perspectives d'évolution :
+\begin{enumerate}
+    \item \textbf{Migration SGBD :} Adoption d'une base de données relationnelle (MySQL) pour la scalabilité.
+    \item \textbf{Application Mobile :} Développement d'une interface tablette pour les mécaniciens dans l'atelier.
+    \item \textbf{Module RH :} Intégration de la gestion des plannings employés.
+\end{enumerate}
+
+Le projet est fonctionnel et prêt à être déployé pour une première phase pilote.
+
+\end{document}

@@ -18,6 +18,8 @@
         <TextField fx:id="txtAnnee" promptText="Année" prefWidth="80"/>
         <TextField fx:id="txtKm" promptText="Km" prefWidth="100"/>
         
+        <ComboBox fx:id="comboClients" promptText="Propriétaire" prefWidth="200"/>
+        
         <Button text="Ajouter" onAction="#handleAjouter" style="-fx-base: #2ecc71; -fx-text-fill: white;"/>
     </HBox>
 
@@ -27,6 +29,7 @@
             <TableColumn fx:id="colImmat" text="Immatriculation" prefWidth="120"/>
             <TableColumn fx:id="colMarque" text="Marque" prefWidth="120"/>
             <TableColumn fx:id="colModele" text="Modèle" prefWidth="120"/>
+            <TableColumn fx:id="colProprio" text="Propriétaire" prefWidth="150"/>
             <TableColumn fx:id="colAnnee" text="Année" prefWidth="80"/>
             <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
         </columns>

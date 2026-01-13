@@ -1,20 +1,43 @@
-@startuml sequence_create_repair
-actor User
+@startuml
+actor Gérant as User
+participant "RepairView\n(FXML)" as View
+participant "RepairController" as Ctrl
+participant "ServiceReparation" as Service
+participant "ReparationDAO" as DAO
+participant "PartDAO" as PDAO
+database "Fichiers SCV" as DB
 
-participant "JavaFX View" as View
-participant "RepairController" as Controller
-participant "RepairService" as Service
-participant "RepairOrderDAO" as DAO
-database "CSV / Database" as DB
+User -> View : Remplit formulaire (Client, Véhicule, Description)
+View -> Ctrl : clickSauvegarder()
+activate Ctrl
 
-User -> View : Saisir données réparation
-View -> Controller : submitRepair(data)
-Controller -> Service : createRepair(data)
-Service -> Service : validateData()
-Service -> DAO : saveRepair(data)
-DAO -> DB : insert repair order
-DB --> DAO : OK
-DAO --> Service : RepairOrder
-Service --> Controller : success
-Controller --> View : afficher confirmation
+Ctrl -> Service : addReparation(client, vehicule, desc)
+activate Service
+
+Service -> Service : validationDonnees()
+Service -> DAO : sauvegarder(reparation)
+activate DAO
+
+DAO -> DB : write("reparations.csv")
+activate DB
+DB --> DAO : success
+deactivate DB
+
+DAO --> Service : confirmation
+deactivate DAO
+
+loop Pour chaque pièce utilisée
+    Service -> PDAO : decrStock(partId, qte)
+    activate PDAO
+    PDAO -> DB : update("parts.csv")
+    PDAO --> Service : stockUpdated
+    deactivate PDAO
+end
+
+Service --> Ctrl : reparationCreated
+deactivate Service
+
+Ctrl -> View : afficherSucces()
+deactivate Ctrl
+
 @enduml

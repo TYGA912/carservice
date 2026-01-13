@@ -34,4 +34,13 @@ public class StockService {
         Supplier s = new Supplier(supplierDAO.genererNouvelId(), nom, contact, reference);
         supplierDAO.sauvegarder(s);
     }
+
+    public boolean utiliserPiece(Part piece, int quantite) {
+        if (piece.getQuantiteStock() >= quantite) {
+            piece.setQuantiteStock(piece.getQuantiteStock() - quantite);
+            partDAO.mettreAJour(piece);
+            return true;
+        }
+        return false;
+    }
 }

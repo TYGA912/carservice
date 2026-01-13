@@ -1,24 +1,35 @@
-@startuml use_case_carservice_v2
+@startuml
 left to right direction
+actor "Admin/Gérant" as Admin
+actor "Mécanicien" as Meca
 
-actor "Responsable du garage" as Manager
-actor "Mécanicien" as Mechanic
-
-rectangle "CarService Hub" {
-
-  Manager -- (Gérer les clients)
-  Manager -- (Gérer les véhicules)
-  Manager -- (Consulter les réparations)
-  Manager -- (Générer et consulter les factures)
-  Manager -- (Consulter les statistiques)
-  Manager -- (Gérer le stock de pièces)
-  Manager -- (Commander les pièces manquantes)
-
-  Mechanic -- (Consulter les réparations assignées)
-  Mechanic -- (Mettre à jour l’état d’une réparation)
-  Mechanic -- (Ajouter les pièces utilisées)
-  Mechanic -- (Décrire la solution appliquée)
-  Mechanic -- (Consulter les rendez-vous)
-
+package "CarService Hub" {
+    usecase "S'authentifier" as UC_Login
+    usecase "Gérer les Clients\n(CRUD)" as UC_Client
+    usecase "Gérer les Véhicules" as UC_Vehicle
+    usecase "Gérer le Stock\n(Alertes)" as UC_Stock
+    usecase "Créer une Réparation" as UC_CreateRepair
+    usecase "Mettre à jour Statut Réparation" as UC_UpdateRepair
+    usecase "Générer Facture" as UC_Facture
+    usecase "Consulter Dashboard" as UC_Dashboard
 }
+
+Admin --> UC_Login
+Admin --> UC_Client
+Admin --> UC_Vehicle
+Admin --> UC_Stock
+Admin --> UC_CreateRepair
+Admin --> UC_Facture
+Admin --> UC_Dashboard
+Admin --> UC_UpdateRepair
+
+Meca --> UC_Login
+Meca --> UC_UpdateRepair
+Meca --> UC_CreateRepair
+Meca --> UC_Stock : "Consulter Stock"
+
+UC_CreateRepair .> UC_Client : <<include>>
+UC_CreateRepair .> UC_Vehicle : <<include>>
+UC_Facture .> UC_CreateRepair : <<extend>>
+
 @enduml

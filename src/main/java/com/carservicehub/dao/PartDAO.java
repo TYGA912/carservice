@@ -57,4 +57,23 @@ public class PartDAO {
     public int genererNouvelId() {
         return lireTous().stream().mapToInt(Part::getId).max().orElse(0) + 1;
     }
+
+    public void mettreAJour(Part partModifie) {
+        List<Part> allParts = lireTous();
+        try (FileWriter writer = new FileWriter(FICHIER)) { // Overwrite mode
+            for (Part p : allParts) {
+                if (p.getId() == partModifie.getId()) {
+                    p = partModifie;
+                }
+                // id;nom;prix;quantite
+                String ligne = p.getId() + ";" +
+                        p.getNom() + ";" +
+                        p.getPrixUnitaire() + ";" +
+                        p.getQuantiteStock();
+                writer.write(ligne + "\n");
+            }
+        } catch (IOException e) {
+            System.err.println("Erreur mise à jour piece: " + e.getMessage());
+        }
+    }
 }

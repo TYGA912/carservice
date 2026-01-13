@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor "Responsable du Garage" as Admin
+
+package "Gestion Administrative & Atelier" {
+    usecase "S'authentifier" as UC_Login
+    usecase "Se déconnecter" as UC_Logout
+    usecase "Gérer les Clients" as UC_Client
+    usecase "Gérer les Véhicules" as UC_Vehicle
+    usecase "Gérer le Stock" as UC_Stock
+    usecase "Gérer les Fournisseurs" as UC_Supplier
+    usecase "Planifier Rendez-vous" as UC_Rdv
+    usecase "Créer une Réparation" as UC_CreateRepair
+    usecase "Générer Facture" as UC_Facture
+    usecase "Consulter Dashboard" as UC_Dashboard
+}
+
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_Client
+Admin --> UC_Vehicle
+Admin --> UC_Stock
+Admin --> UC_Supplier
+Admin --> UC_Rdv
+Admin --> UC_CreateRepair
+Admin --> UC_Facture
+Admin --> UC_Dashboard
+
+UC_CreateRepair .> UC_Client : <<include>>
+UC_CreateRepair .> UC_Vehicle : <<include>>
+UC_Facture .> UC_CreateRepair : <<extend>>
+
+@enduml

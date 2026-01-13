@@ -12,10 +12,10 @@ public class Voiture extends Vehicule {
 
     // Constructeur avec paramètres
     public Voiture(int id, String immatriculation, String marque, String modele,
-                   int annee, int kilometrage, String statut,
-                   int nombrePortes, String typeCarburant) {
+            int annee, int kilometrage, String statut, int clientId,
+            int nombrePortes, String typeCarburant) {
 
-        super(id, immatriculation, marque, modele, annee, kilometrage, statut);
+        super(id, immatriculation, marque, modele, annee, kilometrage, statut, clientId);
         this.nombrePortes = nombrePortes;
         this.typeCarburant = typeCarburant;
     }

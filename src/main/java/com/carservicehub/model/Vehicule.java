@@ -1,5 +1,4 @@
 
-
 package com.carservicehub.model;
 
 public abstract class Vehicule {
@@ -11,6 +10,7 @@ public abstract class Vehicule {
     protected int annee;
     protected int kilometrage;
     protected String statut;
+    protected int clientId; // ID du propriétaire
 
     // Constructeur vide
     public Vehicule() {
@@ -18,7 +18,7 @@ public abstract class Vehicule {
 
     // Constructeur avec paramètres
     public Vehicule(int id, String immatriculation, String marque, String modele,
-                    int annee, int kilometrage, String statut) {
+            int annee, int kilometrage, String statut, int clientId) {
         this.id = id;
         this.immatriculation = immatriculation;
         this.marque = marque;
@@ -26,6 +26,7 @@ public abstract class Vehicule {
         this.annee = annee;
         this.kilometrage = kilometrage;
         this.statut = statut;
+        this.clientId = clientId;
     }
 
     // Getters et Setters
@@ -83,5 +84,13 @@ public abstract class Vehicule {
 
     public void setStatut(String statut) {
         this.statut = statut;
+    }
+
+    public int getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(int clientId) {
+        this.clientId = clientId;
     }
 }

@@ -29,6 +29,12 @@
                     styleClass="nav-button" maxWidth="Infinity"/>
             <Button text="📄 Factures" fx:id="btnInvoices" onAction="#handleShowInvoices" 
                     styleClass="nav-button" maxWidth="Infinity"/>
+            
+            <!-- Spacer to push logout to bottom -->
+            <javafx.scene.layout.Region VBox.vgrow="ALWAYS" />
+            
+            <Button text="🚪 Déconnexion" onAction="#handleLogout" 
+                    styleClass="nav-button, logout-button" maxWidth="Infinity" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
         </VBox>
     </left>
 

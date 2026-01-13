@@ -15,14 +15,15 @@ public class VehiculeDAO {
 
     public void sauvegarder(Vehicule vehicule) {
         try (FileWriter writer = new FileWriter(FICHIER, true)) {
-            // id;immat;marque;modele;annee;kilometrage;statut
+            // id;immat;marque;modele;annee;kilometrage;statut;clientId
             String ligne = vehicule.getId() + ";" +
                     vehicule.getImmatriculation() + ";" +
                     vehicule.getMarque() + ";" +
                     vehicule.getModele() + ";" +
                     vehicule.getAnnee() + ";" +
                     vehicule.getKilometrage() + ";" +
-                    vehicule.getStatut();
+                    vehicule.getStatut() + ";" +
+                    vehicule.getClientId();
 
             writer.write(ligne + "\n");
         } catch (IOException e) {
@@ -60,6 +61,10 @@ public class VehiculeDAO {
                     v.setAnnee(Integer.parseInt(p[4]));
                     v.setKilometrage(Integer.parseInt(p[5]));
                     v.setStatut(p[6]);
+
+                    if (p.length >= 8) {
+                        v.setClientId(Integer.parseInt(p[7]));
+                    }
 
                     vehicules.add(v);
                 }

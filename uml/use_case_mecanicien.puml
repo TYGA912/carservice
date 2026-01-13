@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor "Mécanicien" as Meca
+
+package "Opérations Atelier" {
+    usecase "S'authentifier" as UC_Login
+    usecase "Se déconnecter" as UC_Logout
+    usecase "Consulter Réparations Assignées" as UC_ViewRepairs
+    usecase "Mettre à jour Réparation\n(Statut/Pièces)" as UC_UpdateRepair
+    usecase "Consulter Stock Pièces" as UC_ViewStock
+}
+
+Meca --> UC_Login
+Meca --> UC_Logout
+Meca --> UC_ViewRepairs
+Meca --> UC_UpdateRepair
+Meca --> UC_ViewStock
+
+UC_UpdateRepair .> UC_ViewRepairs : <<extend>>
+
+@enduml

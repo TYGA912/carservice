@@ -1,0 +1,50 @@
+@startuml
+actor "Mécanicien" as Meca
+participant "LoginView" as LoginView
+participant "LoginController" as LoginCtrl
+participant "MainController" as MainCtrl
+participant "RepairView" as View
+participant "RepairController" as Ctrl
+participant "ServiceReparation" as Service
+participant "ReparationDAO" as DAO
+database "Fichiers CSV" as DB
+
+Meca -> LoginView : Saisit User/Pass
+Meca -> LoginView : Clique "Se connecter"
+LoginView -> LoginCtrl : handleLogin()
+activate LoginCtrl
+LoginCtrl -> LoginCtrl : Vérifie (meca/meca)
+LoginCtrl -> MainCtrl : initSession("MECA")
+activate MainCtrl
+MainCtrl -> Ctrl : Masque Dashboard -> Affiche Réparations
+deactivate MainCtrl
+LoginCtrl --> LoginView : Succès
+deactivate LoginCtrl
+
+Meca -> View : Sélectionne une réparation
+Meca -> View : Modifie Statut / Ajoute Pièces
+Meca -> View : Clique "Mettre à jour"
+View -> Ctrl : handleUpdate()
+activate Ctrl
+
+Ctrl -> Service : updateReparation(reparation)
+activate Service
+
+Service -> DAO : mettreAJour(reparation)
+activate DAO
+
+DAO -> DB : read/write("reparations.csv")
+activate DB
+DB --> DAO : success
+deactivate DB
+
+DAO --> Service : confirmation
+deactivate DAO
+
+Service --> Ctrl : succès
+deactivate Service
+
+Ctrl -> View : Affiche "Mise à jour effectuée"
+deactivate Ctrl
+
+@enduml
